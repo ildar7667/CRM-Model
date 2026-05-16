@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM для колл-центров — Basic 450₽, Pro 850₽</title>
+    <meta name="description" content="Специализированная CRM для колл-центров. Лиды, звонки, скрипты и аналитика. От 450₽/оператор.">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: var(--text);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-triggers {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .hero-triggers span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 25px 30px -5px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Pain-Solution */
+        .pain-solution {
+            background: var(--bg);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pain-card, .solution-card {
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .pain-card {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+        }
+
+        .solution-card {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Features */
+        .features {
+            background: var(--bg-alt);
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: var(--bg);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.pro {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+
+        .pricing-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .pricing-card.pro .pricing-features li:before {
+            color: var(--primary);
+        }
+
+        .select-plan {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .select-plan:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: var(--bg-alt);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .case-study {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .case-study blockquote {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .case-author {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Form Section */
+        .contact-form-section {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: block;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .checkbox-group input {
+            margin-top: 0.25rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* FAQ */
+        .faq {
+            background: var(--bg);
+        }
+
+        .faq-item {
+            max-width: 800px;
+            margin: 0 auto 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--bg-alt);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #f1f5f9;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        /* Success Page */
+        .success-page {
+            display: none;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-page.active {
+            display: flex;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 2rem;
+        }
+
+        .success-page h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .success-page p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">CallCenter CRM</div>
+            <a href="#form" class="nav-cta">Записаться на звонок</a>
+        </nav>
+    </header>
+
+    <!-- Main Landing Page -->
+    <div id="landingPage">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>CRM, созданная для колл-центров. Без лишнего, только то, что продаёт.</h1>
+                <p class="hero-subtitle">
+                    Лиды, звонки, скрипты и аналитика в одном окне. Настроена для команд от 1 до 50 операторов. 
+                    Запуск раннего доступа.
+                </p>
+                <div class="hero-triggers">
+                    <span>✓ 14 дней полного доступа</span>
+                    <span>✓ Без привязки карты</span>
+                    <span>✓ Перезвоним за 15 мин</span>
+                </div>
+                <a href="#form" class="cta-button">Записаться на звонок</a>
+            </div>
+        </section>
+
+        <!-- Pain-Solution Section -->
+        <section class="pain-solution">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="grid-3">
+                    <div class="pain-card">
+                        <div class="icon">❌</div>
+                        <h3>Теряете лиды между телефонией и таблицами?</h3>
+                    </div>
+                    <div class="pain-card">
+                        <div class="icon">❌</div>
+                        <h3>Операторы тратят час на ручные отчёты?</h3>
+                    </div>
+                    <div class="pain-card">
+                        <div class="icon">❌</div>
+                        <h3>Платите за «универсальные» CRM, используя 20% функций?</h3>
+                    </div>
+                </div>
+                <div class="grid-3" style="margin-top: 2rem;">
+                    <div class="solution-card">
+                        <div class="icon">✅</div>
+                        <h3>Быстрая обработка входящих/исходящих</h3>
+                        <p>Все звонки и лиды в одном окне</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">✅</div>
+                        <h3>Авто-тикетирование и напоминания</h3>
+                        <p>Ничего не забудете</p>
+                    </div>
+                    <div class="solution-card">
+                        <div class="icon">✅</div>
+                        <h3>Прозрачная аналитика по каждому оператору</h3>
+                        <p>Контроль качества работы</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Ключевые возможности</h2>
+                <div class="grid-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">📞</div>
+                        <h3>Телефония из коробки</h3>
+                        <p>Подключение SIP/облачной АТС за 10 минут. Запись, переадресация, whisper.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Дашборд в реальном времени</h3>
+                        <p>Конверсия, среднее время разговора, нагрузка по сменам. Экспорт в 1 клик.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Скрипты и тикеты</h3>
+                        <p>Всплывающие подсказки во время звонка. Автоматическое создание задач.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Интеграции</h3>
+                        <p>1С, WhatsApp, Telegram, почта, веб-формы. Открытый API в Pro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <h2 class="section-title">Тарифы</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <div class="pricing-name">Basic</div>
+                            <div class="pricing-price">450 ₽<span>/оператор/мес</span></div>
+                        </div>
+                        <p style="color: var(--text-light); margin-bottom: 1.5rem;">Команды 3–15 операторов, старт автоматизации</p>
+                        <ul class="pricing-features">
+                            <li>Лид-менеджмент</li>
+                            <li>Базовая телефония</li>
+                            <li>Тикеты и скрипты</li>
+                            <li>Отчёты за день/неделю</li>
+                            <li>До 20 пользователей</li>
+                            <li>Чат-поддержка</li>
+                        </ul>
+                        <button class="select-plan" onclick="selectTariff('basic')">Выбрать Basic</button>
+                    </div>
+
+                    <div class="pricing-card pro">
+                        <div class="badge">🏆 Популярный выбор</div>
+                        <div class="pricing-header">
+                            <div class="pricing-name">Pro</div>
+                            <div class="pricing-price">850 ₽<span>/оператор/мес</span></div>
+                        </div>
+                        <p style="color: var(--text-light); margin-bottom: 1.5rem;">Команды 10–50 операторов, масштабирование и аналитика</p>
+                        <ul class="pricing-features">
+                            <li>Всё из Basic</li>
+                            <li>Авто-воронки продаж</li>
+                            <li>Расширенная аналитика</li>
+                            <li>Интеграции (1C, мессенджеры)</li>
+                            <li>API доступ</li>
+                            <li>До 100 пользователей</li>
+                            <li>Приоритетная поддержка + онбординг</li>
+                        </ul>
+                        <button class="select-plan" onclick="selectTariff('pro')">Выбрать Pro</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section class="social-proof">
+            <div class="container">
+                <h2 class="section-title">Нам доверяют</h2>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>1 000</h3>
+                        <p>внутренних операторов используют ежедневно</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5 000+</h3>
+                        <p>взаимодействий в день</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>99.9%</h3>
+                        <p>uptime за последний год</p>
+                    </div>
+                </div>
+
+                <div class="case-study">
+                    <blockquote>
+                        «Внедрили за 2 дня. Сократили время обработки лида на 40%, 
+                        конверсия в заявку выросла на +32% за квартал.»
+                    </blockquote>
+                    <div class="case-author">— Колл-центр «Вектор», 18 операторов</div>
+                </div>
+
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <p class="testimonial-text">
+                            «Раньше сводили отчёты в Excel по 3 часа. Теперь дашборд открывается за секунду.»
+                        </p>
+                        <div class="testimonial-author">— Алексей, супервизор</div>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-text">
+                            «Перешли с Bitrix24. Наконец-то нет лишних модулей, только звонки и лиды.»
+                        </p>
+                        <div class="testimonial-author">— Марина, владелец контакт-центра</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="contact-form-section" id="form">
+            <div class="container">
+                <h2 class="section-title">Готовы оптимизировать работу колл-центра?</h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 3rem; font-size: 1.1rem;">
+                    Оставьте заявку — менеджер перезвонит в течение 15 минут,<br>
+                    покажет демо на ваших данных и рассчитает точную стоимость.
+                </p>
+                
+                <div class="form-container">
+                    <form id="leadForm" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Имя *</label>
+                            <input type="text" id="name" name="name" required minlength="2" placeholder="Иван Иванов">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 999-99-99" pattern="[\+]?[0-9\s\-\(\)]+">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required placeholder="example@company.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teamSize">Размер команды *</label>
+                            <select id="teamSize" name="teamSize" required>
+                                <option value="">Выберите размер команды</option>
+                                <option value="1-5">1–5 операторов</option>
+                                <option value="6-15">6–15 операторов</option>
+                                <option value="16-30">16–30 операторов</option>
+                                <option value="31-50">31–50 операторов</option>
+                                <option value="50+">Более 50 операторов</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Что важно автоматизировать в первую очередь?</label>
+                            <textarea id="priority" name="priority" rows="3" placeholder="Например: запись звонков, отчёты по операторам, интеграция с 1С"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Предпочитаемый тариф *</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="tariffBasic" name="tariff" value="Basic 450₽" required>
+                                    <label for="tariffBasic">Basic<br><small>450₽</small></label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tariffPro" name="tariff" value="Pro 850₽">
+                                    <label for="tariffPro">Pro<br><small>850₽</small></label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="tariffUndecided" name="tariff" value="Не определился">
+                                    <label for="tariffUndecided">Не определился</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="consent" name="consent" required>
+                                <label for="consent">
+                                    Согласен на обработку персональных данных в соответствии с 
+                                    <a href="#" style="color: var(--primary);">политикой конфиденциальности</a> *
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Записаться на звонок</button>
+                        
+                        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-light); text-align: center;">
+                            🔒 Консультация бесплатна. Данные не передаются третьим лицам.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq">
+            <div class="container">
+                <h2 class="section-title">Частые вопросы</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Как перенести данные из текущей CRM?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Бесплатный импорт базы и истории за 1 рабочий день. Поддерживаем выгрузку из Excel, amoCRM, Bitrix24.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Есть ли договор и закрывающие документы?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Да. Работаем по публичной оферте, ежемесячно предоставляем акты и счета для бухгалтерии.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Что если система не подойдёт?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        14 дней полного доступа ко всем функциям без обязательств. Отмена в 1 клик.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Как обеспечивается безопасность данных?</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Шифрование TLS 1.3, ежедневные бэкапы, серверы в РФ (152-ФЗ). Изоляция данных клиентов.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Контакты</h4>
+                        <a href="mailto:support@callcentercrm.ru">support@callcentercrm.ru</a>
+                        <a href="tel:+78001234567">8 (800) 123-45-67</a>
+                        <a href="#">Telegram-бот поддержки</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Документы</h4>
+                        <a href="#">Политика конфиденциальности</a>
+                        <a href="#">Публичная оферта</a>
+                        <a href="#">База знаний</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>О продукте</h4>
+                        <a href="#pricing">Тарифы</a>
+                        <a href="#features">Возможности</a>
+                        <a href="#">Блог</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 CallCenter CRM. Все права защищены.</p>
+                    <a href="#form" class="cta-button" style="margin-top: 1rem; display: inline-block; padding: 0.75rem 1.5rem; font-size: 0.9rem;">Записаться на звонок</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Success Page -->
+    <div id="successPage" class="success-page">
+        <div class="container">
+            <div class="success-icon">✓</div>
+            <h1>Спасибо за заявку!</h1>
+            <p>Мы свяжемся с вами в течение 15 минут для уточнения деталей.</p>
+            <button class="cta-button" onclick="backToLanding()">Вернуться на главную</button>
+        </div>
+    </div>
+
+    <script>
+        // Phone mask
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value[0] === '7' || value[0] === '8') {
+                    value = value.substring(1);
+                }
+                let formattedValue = '+7';
+                if (value.length > 0) {
+                    formattedValue += ' (' + value.substring(0, 3);
+                }
+                if (value.length >= 3) {
+                    formattedValue += ') ' + value.substring(3, 6);
+                }
+                if (value.length >= 6) {
+                    formattedValue += '-' + value.substring(6, 8);
+                }
+                if (value.length >= 8) {
+                    formattedValue += '-' + value.substring(8, 10);
+                }
+                e.target.value = formattedValue;
+            }
+        });
+
+        // Select tariff from pricing cards
+        function selectTariff(tariff) {
+            document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                if (tariff === 'basic') {
+                    document.getElementById('tariffBasic').checked = true;
+                } else {
+                    document.getElementById('tariffPro').checked = true;
+                }
+            }, 500);
+        }
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                teamSize: document.getElementById('teamSize').value,
+                priority: document.getElementById('priority').value,
+                tariff: document.querySelector('input[name="tariff"]:checked')?.value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Here you would normally send data to server
+            console.log('Form data:', formData);
+            
+            // Show success page
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('successPage').classList.add('active');
+            window.scrollTo(0, 0);
+            
+            // Reset form
+            document.getElementById('leadForm').reset();
+        }
+
+        // Back to landing
+        function backToLanding() {
+            document.getElementById('successPage').classList.remove('active');
+            document.getElementById('landingPage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // FAQ toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Open clicked if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.feature-card, .pricing-card, .testimonial, .pain-card, .solution-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
